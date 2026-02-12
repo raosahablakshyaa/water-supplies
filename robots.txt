@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://amishwatersupply.com/sitemap.xml
+Sitemap: https://amishawatersupplies.onrender.com/sitemap.xml
 
 User-agent: Googlebot
 Allow: /
