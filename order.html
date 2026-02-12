@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Water - Water Supply Service</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Amisha Water Supply</h1>
+                <p>Professional Water Delivery</p>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="order.html" class="nav-link">Order</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="feedback.html" class="nav-link">Feedback</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2>Water Delivery Order Form</h2>
+                    <p style="text-align: center; margin-bottom: 2rem;">Fill out the form below and we'll contact you immediately</p>
+                    
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number *</label>
+                            <input type="tel" id="mobile" name="mobile" required placeholder="Enter 10-digit mobile number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Delivery Address *</label>
+                            <textarea id="address" name="address" rows="3" required placeholder="Enter complete delivery address with landmarks"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Water Quantity *</label>
+                            <select id="quantity" name="quantity" required>
+                                <option value="">Select Quantity</option>
+                                <option value="4500L">4500 Litre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="customQuantity" style="display: none;">
+                            <label for="customAmount">Custom Quantity</label>
+                            <input type="text" id="customAmount" name="customAmount" placeholder="e.g., 1500L or 6000L">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Preferred Delivery Date</label>
+                            <input type="date" id="date" name="date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time">Preferred Time Slot</label>
+                            <select id="time" name="time">
+                                <option value="">Any Time</option>
+                                <option value="morning">Morning (6 AM - 12 PM)</option>
+                                <option value="afternoon">Afternoon (12 PM - 6 PM)</option>
+                                <option value="evening">Evening (6 PM - 10 PM)</option>
+                                <option value="urgent">Urgent Delivery Required</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Additional Requirements</label>
+                            <textarea id="notes" name="notes" rows="2" placeholder="Any special instructions or requirements"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Send Order via WhatsApp</button>
+                    </form>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <p><strong>Or call us directly:</strong></p>
+                        <a href="tel:+919466082359" class="btn btn-call" style="margin-top: 1rem;">Call Now</a>
+                    </div>
+                </div>
+
+                <div class="emergency-box" style="margin-top: 2rem;">
+                    <h3>Need Water?</h3>
+                    <p>Order now during service hours (6 AM - 8 PM)</p>
+                    <a href="https://wa.me/919467349317?text=I%20need%20urgent%20water%20delivery!" class="btn btn-whatsapp">Order WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="water-flow">
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        <div class="container">
+            <p>© 2024 Amisha Water Supply - Professional Water Delivery</p>
+        </div>
+    </footer>
+
+    <script>
+        // Show/hide custom quantity field
+        document.getElementById('quantity').addEventListener('change', function() {
+            const customDiv = document.getElementById('customQuantity');
+            if (this.value === 'other') {
+                customDiv.style.display = 'block';
+            } else {
+                customDiv.style.display = 'none';
+            }
+        });
+
+        // Set minimum date to today
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+        // Handle form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const mobile = formData.get('mobile');
+            const address = formData.get('address');
+            let quantity = formData.get('quantity');
+            const customAmount = formData.get('customAmount');
+            const date = formData.get('date');
+            const time = formData.get('time');
+            const notes = formData.get('notes');
+
+            if (quantity === 'other' && customAmount) {
+                quantity = customAmount;
+            }
+
+            // Create WhatsApp message
+            let message = `🚜 *WATER ORDER*\n\n`;
+            message += `👤 Name: ${name}\n`;
+            message += `📱 Mobile: ${mobile}\n`;
+            message += `📍 Address: ${address}\n`;
+            message += `💧 Quantity: ${quantity}\n`;
+            
+            if (date) message += `📅 Date: ${date}\n`;
+            if (time) message += `⏰ Time: ${time}\n`;
+            if (notes) message += `📝 Notes: ${notes}\n`;
+            
+            message += `\n✅ Please confirm this order!`;
+
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/919467349317?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+</body>
+</html>

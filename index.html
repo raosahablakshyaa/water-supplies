@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amisha Water Supply - Professional Water Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Amisha Water Supply</h1>
+                <p>Professional Water Delivery</p>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="order.html" class="nav-link">Order</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="feedback.html" class="nav-link">Feedback</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Premium Water Supply Services</h2>
+                <h3>Reliable Water Delivery</h3>
+                <h3>Serving Your Local Community</h3>
+                
+                <div class="cta-buttons">
+                    <a href="tel:+919466082359" class="btn btn-call">Call Now</a>
+                    <a href="https://wa.me/919467349317?text=Hello,%20I%20need%20water%20supply%20service" class="btn btn-whatsapp">Quick Order</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <div class="container">
+                <h3>Why Choose Amisha?</h3>
+                <div class="benefit-grid">
+                    <div class="benefit">
+                        <h4>Same Day Delivery</h4>
+                        <p>Fast and reliable water supply service with guaranteed same-day delivery</p>
+                    </div>
+                    <div class="benefit">
+                        <h4>Professional Equipment</h4>
+                        <p>Modern tanker trucks and quality assurance for clean water delivery</p>
+                    </div>
+                    <div class="benefit">
+                        <h4>Competitive Pricing</h4>
+                        <p>Transparent pricing with no hidden charges - best value in the market</p>
+                    </div>
+                    <div class="benefit">
+                        <h4>Trusted Service</h4>
+                        <p>5+ years of experience serving residential and commercial clients</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emergency">
+            <div class="container">
+                <div class="emergency-box">
+                    <h3>Same Day Water Supply</h3>
+                    <p>Need water delivery? We're available during service hours (6 AM - 8 PM)</p>
+                    <a href="tel:+919466082359" class="btn btn-call">Call Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="water-flow">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="water-tractor">🚜💧</div>
+        </div>
+        <div class="container">
+            <p>© 2024 Amisha Water Supply - Professional Water Delivery Solutions</p>
+        </div>
+    </footer>
+</body>
+<script>
+    let isHindi = false;
+    
+    function toggleLanguage() {
+        const langBtn = document.getElementById('langBtn');
+        const elements = {
+            title: document.querySelector('h1'),
+            subtitle: document.querySelector('header p'),
+            heroTitle: document.querySelector('.hero h2'),
+            heroSubtitle1: document.querySelector('.hero h3:first-of-type'),
+            heroSubtitle2: document.querySelector('.hero h3:last-of-type'),
+            callBtn: document.querySelector('.btn-call'),
+            whatsappBtn: document.querySelector('.btn-whatsapp'),
+            benefitsTitle: document.querySelector('.benefits h3'),
+            emergencyTitle: document.querySelector('.emergency h3'),
+            emergencyText: document.querySelector('.emergency p'),
+            emergencyBtn: document.querySelector('.btn-emergency')
+        };
+        
+        if (!isHindi) {
+            langBtn.textContent = 'English';
+            elements.title.textContent = 'अमीशा वाटर सप्लाई';
+            elements.subtitle.textContent = 'प्रोफेशनल वाटर डिलीवरी सेवा';
+            elements.heroTitle.textContent = 'प्रीमियम वाटर सप्लाई सेवाएं';
+            elements.heroSubtitle1.textContent = 'विश्वसनीय वाटर डिलीवरी';
+            elements.heroSubtitle2.textContent = 'आपके स्थानीय समुदाय की सेवा';
+            elements.callBtn.textContent = 'अभी कॉल करें';
+            elements.whatsappBtn.textContent = 'तुरंत ऑर्डर';
+            elements.benefitsTitle.textContent = 'अमीशा को क्यों चुनें?';
+            elements.emergencyTitle.textContent = 'सेम डे वाटर सप्लाई';
+            elements.emergencyText.textContent = 'पानी की डिलीवरी चाहिए? हम सेवा समय में उपलब्ध हैं';
+            if (elements.emergencyBtn) elements.emergencyBtn.textContent = 'अभी कॉल करें';
+            isHindi = true;
+        } else {
+            langBtn.textContent = 'हिंदी';
+            elements.title.textContent = 'Amisha Water Supply';
+            elements.subtitle.textContent = 'Professional Water Delivery Solutions';
+            elements.heroTitle.textContent = 'Premium Water Supply Services';
+            elements.heroSubtitle1.textContent = 'Reliable Water Delivery';
+            elements.heroSubtitle2.textContent = 'Serving Your Local Community';
+            elements.callBtn.textContent = 'Call Now';
+            elements.whatsappBtn.textContent = 'Quick Order';
+            elements.benefitsTitle.textContent = 'Why Choose Amisha?';
+            elements.emergencyTitle.textContent = 'Same Day Water Supply';
+            elements.emergencyText.textContent = "Need water delivery? We're available during service hours";
+            if (elements.emergencyBtn) elements.emergencyBtn.textContent = 'Call Now';
+            isHindi = false;
+        }
+    }
+</script>
+</html>

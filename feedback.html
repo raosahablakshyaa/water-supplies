@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Amisha Water Supply</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Amisha Water Supply</h1>
+                <p>Professional Water Delivery</p>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="order.html" class="nav-link">Order</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="feedback.html" class="nav-link">Feedback</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2>Submit Your Feedback</h2>
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rating">Rating *</label>
+                            <select id="rating" name="rating" required>
+                                <option value="">Select Rating</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                <option value="4">⭐⭐⭐⭐ Very Good</option>
+                                <option value="3">⭐⭐⭐ Good</option>
+                                <option value="2">⭐⭐ Fair</option>
+                                <option value="1">⭐ Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedback">Your Feedback *</label>
+                            <textarea id="feedback" name="feedback" rows="4" required placeholder="Share your experience..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Submit Feedback</button>
+                    </form>
+                </div>
+
+                <div class="form-container" style="margin-top: 2rem;">
+                    <h2>Customer Reviews</h2>
+                    <div id="feedbackList" class="review-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="water-flow">
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        <div class="container">
+            <p>© 2024 Amisha Water Supply - We Value Your Feedback</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load existing feedbacks from localStorage
+        function loadFeedbacks() {
+            const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+            const feedbackList = document.getElementById('feedbackList');
+            
+            if (feedbacks.length === 0) {
+                feedbackList.innerHTML = '<p style="text-align: center; color: #666;">No feedback yet. Be the first to share your experience!</p>';
+                return;
+            }
+            
+            feedbackList.innerHTML = feedbacks.map(fb => `
+                <div class="review" style="animation: fadeIn 0.5s ease;">
+                    <div class="review-stars">${'⭐'.repeat(fb.rating)}</div>
+                    <p style="color: #424242; margin: 1rem 0;">${fb.feedback}</p>
+                    <p><strong style="color: #1976d2;">- ${fb.name}</strong></p>
+                    <p style="font-size: 0.9rem; color: #666;">${fb.date}</p>
+                </div>
+            `).join('');
+        }
+
+        // Handle form submission
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const rating = parseInt(document.getElementById('rating').value);
+            const feedback = document.getElementById('feedback').value;
+            
+            // Create feedback object
+            const newFeedback = {
+                name: name,
+                rating: rating,
+                feedback: feedback,
+                date: new Date().toLocaleDateString('en-IN')
+            };
+            
+            // Get existing feedbacks
+            const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+            
+            // Add new feedback at the beginning
+            feedbacks.unshift(newFeedback);
+            
+            // Save to localStorage
+            localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+            
+            // Reload feedbacks
+            loadFeedbacks();
+            
+            // Reset form
+            this.reset();
+            
+            // Show success message
+            alert('Thank you for your feedback! 🎉');
+            
+            // Scroll to feedback section
+            document.getElementById('feedbackList').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Load feedbacks on page load
+        loadFeedbacks();
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .review {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.2);
+            border-left: 4px solid #2196f3;
+        }
+        
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .review-stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</body>
+</html>
